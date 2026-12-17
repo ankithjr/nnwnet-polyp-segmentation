@@ -4,6 +4,8 @@
 
 **Authors:** Ankith Janumpally and Eva-Jessy Guech
 
+**[Read the full EBME 463 project report (PDF)](project_report.pdf)**
+
 A five-fold study of nnU-Net and nnWNet for polyp segmentation on the 1,000-image
 [Kvasir-SEG](https://datasets.simula.no/kvasir-seg/) dataset, followed by a
 comparison of three **prediction-level fusion** strategies: equal averaging,
@@ -92,6 +94,7 @@ results/                       # Selected per-image and summary CSV files
 figures/                       # Selected project-generated PNG figures
 docs/evaluation_instructions.md  # Inputs, commands and output information
 requirements.txt
+project_report.pdf              # Full course project report
 ```
 
 ## Reproducibility
@@ -118,7 +121,7 @@ Original architecture and upstream code:
 
 The course report documents the trainer compatibility patch and notes that the
 released nnWNet 2D global-mixing block uses PoolFormer-style average pooling,
-rather than multihead self-attention. The PDF report is not yet hosted in this repository.
+rather than multihead self-attention. The complete [project report](project_report.pdf) documents the training setup, trainer compatibility patch, and methodology.
 
 ## Contributors
 
@@ -137,4 +140,4 @@ architectures and ensemble techniques; it is not a claim to have invented
 model averaging or a new trainable segmentation architecture.
 
 Please cite the upstream nnU-Net, nnWNet, and Kvasir-SEG publications if
-using their methods or dataset. Key upstream references are linked above; the PDF course report has not yet been added to this GitHub repository.
+using their methods or dataset. Key upstream references are linked above; full references are provided in the [project report](project_report.pdf).
