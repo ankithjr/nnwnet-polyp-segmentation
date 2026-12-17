@@ -48,17 +48,15 @@ Each fused map was converted to a binary mask using foreground probability `> 0.
 The scalar coefficient and gate sharpness were fixed exploratory settings,
 **not trained or optimized** on ground-truth evaluation labels.
 
-## Figures
+## Qualitative results
 
-**An example where fusion rescues an nnWNet failure:**
+Our experiments showed both an ensemble rescue and a degradation case:
 
-![Fusion rescue example](figures/fusion_rescue.png)
+- **Rescue (large polyp):** nnWNet Dice 0.2366 → equal-weight fusion 0.7749; the standalone nnU-Net prediction reached 0.8106.
+- **Degradation (small polyp):** nnWNet Dice 0.8940 → equal-weight fusion 0.0672 when an nnU-Net false-positive region influenced the ensemble.
+- Equal fusion reduced nnWNet cases with Dice below 0.5 from 40 to 35, rescuing 12 but introducing 7 new cases below that cutoff.
 
-**An example where averaging propagates an nnU-Net error:**
-
-![Fusion degradation example](figures/fusion_degradation.png)
-
-These are deliberately selected extreme examples, not representative cases.
+Original qualitative PNG figures and the full PDF report are available in the downloadable project package, but are **not yet hosted in this GitHub repository**.
 
 ## Repository structure
 
@@ -72,7 +70,7 @@ scripts/
   make_fusion_qualitative.py   # Segmentation examples
 results/                       # Selected per-image and summary CSV files
 figures/                       # Selected project-generated PNG figures
-docs/project_report.pdf        # Course project report
+docs/evaluation_instructions.md  # Inputs, commands and output information
 requirements.txt
 ```
 
@@ -98,9 +96,9 @@ Original architecture and upstream code:
   this repository does not redistribute the upstream nnWNet source)
 - [Kvasir-SEG dataset](https://datasets.simula.no/kvasir-seg/)
 
-The original report describes the upstream trainer compatibility patch and
-the difference between the released nnWNet 2D global block and transformer
-self-attention.
+The course report documents the trainer compatibility patch and notes that the
+released nnWNet 2D global-mixing block uses PoolFormer-style average pooling,
+rather than multihead self-attention.
 
 ## Contributors
 
@@ -119,5 +117,4 @@ architectures and ensemble techniques; it is not a claim to have invented
 model averaging or a new trainable segmentation architecture.
 
 Please cite the upstream nnU-Net, nnWNet, and Kvasir-SEG publications if
-using their methods or dataset. Full references are in
-[the project report](docs/project_report.pdf).
+using their methods or dataset. Key upstream references are linked above; the full course report is part of the downloadable project archive.
