@@ -48,15 +48,35 @@ Each fused map was converted to a binary mask using foreground probability `> 0.
 The scalar coefficient and gate sharpness were fixed exploratory settings,
 **not trained or optimized** on ground-truth evaluation labels.
 
-## Qualitative results
+## Visual results
 
-Our experiments showed both an ensemble rescue and a degradation case:
+These figures are generated from the project's five-fold evaluation. **Dice and IoU are better when higher; HD95 is better when lower.**
 
-- **Rescue (large polyp):** nnWNet Dice 0.2366 → equal-weight fusion 0.7749; the standalone nnU-Net prediction reached 0.8106.
-- **Degradation (small polyp):** nnWNet Dice 0.8940 → equal-weight fusion 0.0672 when an nnU-Net false-positive region influenced the ensemble.
-- Equal fusion reduced nnWNet cases with Dice below 0.5 from 40 to 35, rescuing 12 but introducing 7 new cases below that cutoff.
+### Five-fold model comparison
 
-Original qualitative PNG figures and the full PDF report are available in the downloadable project package, but are **not yet hosted in this GitHub repository**.
+![Mean Dice across validation folds for nnU-Net and nnWNet](figures/figure_fold_dice.png)
+
+*Figure 1. Mean Dice for nnU-Net and nnWNet across five validation folds (200 held-out images per fold). Fold 0 favored nnU-Net, but pooled performance across all five folds favored nnWNet.*
+
+### Paired Dice differences by polyp size
+
+![Paired Dice differences by ground-truth polyp-size subgroup](figures/figure_size_delta_boxplot.png)
+
+*Figure 2. Per-image Dice differences (nnWNet minus nnU-Net), stratified into small, medium, and large groups by ground-truth polyp area fraction. The relative polyp size is measured in image pixels, not physical millimeters.*
+
+### Qualitative example: fusion rescue
+
+![Large-polyp segmentation rescue from prediction-level fusion](figures/fusion_rescue.png)
+
+*Figure 3. An example where equal-weight fusion substantially recovered an nnWNet undersegmentation: nnWNet Dice 0.2366 → fusion Dice 0.7749. nnU-Net alone scored 0.8106, so fusion did not outperform the better individual model in this case.*
+
+### Qualitative example: fusion degradation
+
+![Small-polyp segmentation degradation from prediction-level fusion](figures/fusion_degradation.png)
+
+*Figure 4. An example where averaging introduced an error from nnU-Net into an otherwise accurate nnWNet prediction: nnWNet Dice 0.8940 → fusion Dice 0.0672.*
+
+**Failure analysis:** Equal-weight fusion reduced the number of nnWNet cases with Dice < 0.5 from 40 to 35, rescuing 12 cases but introducing 7 new below-threshold cases. Figures 3 and 4 are intentionally selected extreme examples, not typical performance.
 
 ## Repository structure
 
@@ -98,7 +118,7 @@ Original architecture and upstream code:
 
 The course report documents the trainer compatibility patch and notes that the
 released nnWNet 2D global-mixing block uses PoolFormer-style average pooling,
-rather than multihead self-attention.
+rather than multihead self-attention. The PDF report is not yet hosted in this repository.
 
 ## Contributors
 
@@ -117,4 +137,4 @@ architectures and ensemble techniques; it is not a claim to have invented
 model averaging or a new trainable segmentation architecture.
 
 Please cite the upstream nnU-Net, nnWNet, and Kvasir-SEG publications if
-using their methods or dataset. Key upstream references are linked above; the full course report is part of the downloadable project archive.
+using their methods or dataset. Key upstream references are linked above; the PDF course report has not yet been added to this GitHub repository.
