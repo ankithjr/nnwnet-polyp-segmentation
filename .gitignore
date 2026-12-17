@@ -1,0 +1,25 @@
+# Datasets, checkpoints and model outputs
+/data/
+/datasets/
+/raw/
+/preprocessed/
+/nnUNet_raw/
+/nnUNet_preprocessed/
+/nnUNet_results/
+/checkpoints/
+/weights/
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.nii
+*.nii.gz
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.ipynb_checkpoints/
+.DS_Store
